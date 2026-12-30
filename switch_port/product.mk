@@ -25,9 +25,9 @@ MACOS_ID := dev.zallax.newpokepinball
 # The game's page, whose address the title menu shows beside the version.
 GAME_SITE := https://newpokepinball.com
 # Where its releases are: the game looks there for a newer version.
-GAME_REPOSITORY := https://github.com/ZallaxDev/new-pokepinball
+GAME_REPOSITORY := https://github.com/KarlToon-FFAC/new-pokepinball
 # The public half of the key that signs them, 64 hexadecimal digits: the game
 # installs nothing that the other half has not signed. While it is "none", it
 # only says that there is a newer version and opens the page above
 # (public/docs/BUILDING.md says how to make the two).
-GAME_UPDATE_KEY := 3cc1adc703771a24b6a1e711c72405727bc73f8cb21772a895d82a2cb9ba35d9
+GAME_UPDATE_KEY := 163006664ed1fe89ee68ac7f518ad1a21da67f445f861762976f52dbb9777322

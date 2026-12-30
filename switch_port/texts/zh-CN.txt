@@ -1,0 +1,735 @@
+# The game's texts in Simplified Chinese. The same keys as en.txt, which is the
+# reference and explains each section and the format. A {value} goes where the
+# sentence needs it, without the :d of the English.
+
+
+[format]
+thousands = ,
+decimal = .
+percent = {number}%
+degrees = {number}°
+metres = {number} 米
+kilograms = {number} 千克
+feet_inches = {feet} 英尺 {inches} 英寸
+pounds = {number} 磅
+megabytes = {number} MB
+
+[hint]
+choose = 选择
+back = 返回
+close = 关闭
+cancel = 取消
+delete = 删除
+continue = 继续
+quit = 退出
+open = 打开
+
+[link]
+title = 联机线
+no_partner = 未找到联机伙伴。
+no_dex = 暂不支持通过联机交换图鉴。
+no_scores = 暂不支持通过联机交换分数。
+
+[table]
+ruby = 红宝石
+sapphire = 蓝宝石
+
+[title]
+press_start = 请按 START 键
+tap_to_start = 点击屏幕开始
+game_start = 开始游戏
+continue = 继续游戏
+pokedex = 图鉴
+options = 设置
+hi_score = 最高分
+delete_save = 要删除存档数据吗？
+yes = 是
+no = 否
+select = 选择
+back = 返回
+field_select = 选择球台
+mode_new = 新版
+mode_classic = 经典
+best_score = {table} 最高分
+ball_speed = 球速
+speed_normal = 标准
+speed_slow = 慢速
+
+[close]
+question = 要关闭游戏吗？
+text = 你的游戏进度已保存。
+
+[area]
+forest = 森林
+plains = 平原
+ocean = 海洋
+cave = 洞窟
+safari = 狩猎地带
+volcano = 火山
+lake = 湖泊
+wilderness = 荒野
+ruins = 遗迹
+
+[gb_area]
+pallet = 真新镇
+viridian_city = 常青市
+viridian_forest = 常青森林
+pewter = 尼比市
+mt_moon = 月见山
+cerulean = 华蓝市
+vermilion_seaside = 枯叶海边
+vermilion_streets = 枯叶街道
+rock_mountain = 岩山
+lavender = 紫苑镇
+celadon = 玉虹市
+cycling_road = 自行车道
+fuchsia = 浅红市
+safari = 狩猎地带
+saffron = 金黄市
+seafoam = 双子岛
+cinnabar = 红莲岛
+indigo = 石英高原
+
+[ball]
+poke = 精灵球
+great = 超级球
+ultra = 高级球
+master = 大师球
+
+[shop]
+title = 友好商店
+latios = 拉帝欧斯
+latias = 拉帝亚斯
+ball_saver = 护球 {seconds} 秒
+ball_upgrade = 精灵球升级
+bonus_time = 奖励台 +30 秒
+pichu = 皮丘护航
+spheal_whiscash = 海豹球与鲶鱼王
+spheal_pelipper = 海豹球与大嘴鸥
+extra_ball = 额外加球
+saver_30_help = 接下来 30 秒内若球掉落，{latios}会将其送回发射器。
+saver_60_help = 接下来 1 分钟内若球掉落，{latios}会将其送回发射器。
+saver_90_help = 90 秒内由{latios}守护球道底部。
+ball_upgrade_help = 精灵球升一级，每次撞击得分更高。\n从{from}升至{to}
+bonus_time_help = 下一次奖励台时间增加 30 秒。
+pichu_help = 皮丘加入皮卡丘，共同守卫两侧球道。
+spheal_help = 带你进入海豹球奖励台。
+extra_ball_help = 本局增加一颗球。
+need_coins = 还差 {coins} 枚硬币
+sold_out = 已售罄
+bought = 已购买！
+buy = 购买
+leave = 离开
+
+[evolution]
+title = 进化
+from = 来自 {name}
+stage = 阶段
+evolve = 进化
+done = 进化成功！
+
+[caught]
+title = 捕获成功！
+number = No. {number} · 图鉴
+new = 登记至新图鉴
+
+[banner]
+catch = 捕获模式！
+catch_help = 撞击弹柱来揭开宝可梦
+evolution = 进化模式！
+evolution_help = 选择要进化的宝可梦
+travel = 旅行模式！
+travel_help = 穿过侧道，再进入中央洞口
+travel_help_left = 穿过左侧道，再进入中央洞口
+travel_help_right = 穿过右侧道，再进入中央洞口
+jirachi = 基拉祈！
+jirachi_help = 向星星许愿
+triple = 三连击！
+triple_help = {name}帮你揭开了宝可梦
+ball_saved = 护球成功！
+time_up = 时间到！
+
+[travel]
+title = 旅行
+question = 要前往\n{area}吗？
+from = 当前位置：{area}
+go = 出发
+stay = 留下
+new_area = 新区域
+
+[bonus]
+title = 回合奖励
+balls_left = 剩余 {balls} 球
+last_ball = 最后一球
+caught = 捕获宝可梦
+evolutions = 进化次数
+areas = 到访区域
+slots = 老虎机次数
+pika_saver = 皮卡护航
+score = 分数
+subtotal = 小计
+total = 总计
+skip = 跳过
+speed_up = 加速
+
+[over]
+final_score = 最终得分
+caught = 捕获 {count} 只
+high_score = 新纪录！· {table} 第 {rank} 名
+
+[stage]
+title = 奖励台
+play = 开始
+cleared = 通关！
+yours = 获得了{name}！
+beaten = 击败了{name}
+spheal = 海豹球结算
+spheal_in = 进网的海豹球
+balls_in = 进网的精灵球
+
+[pause]
+title = 暂停
+options = 设置
+save = 保存并退出
+quit = 不保存退出
+continue_help = 回到刚才的球台继续游戏。
+options_help = 调整声音、画面、操控和视角。
+save_help = 保留本局进度，下次可从标题画面继续。
+quit_help = 返回标题画面，本局进度将会丢失。
+accept = 确定
+resume = 继续
+quit_question = 确定不保存就退出吗？
+quit_text = 本局游戏进度将会丢失。
+
+[scores]
+title = 最高分
+title_new = 新纪录
+you = 你
+new = 刷新纪录！
+best = 历史最高！
+enter_name = {table} 第 {rank} 名 - 请输入名字
+key_delete = 删除
+key_ok = 确定
+key_space = 空格
+letter = 字母
+move = 移动
+next = 下一个
+previous = 返回
+board = 球台
+tap = 点击继续
+press_start = 请按 START 键
+dex_complete = 图鉴完成！
+dex_complete_text = 你已捕获所有宝可梦，恭喜！
+dex_complete_ok = 确定
+delete = 要删除最高分记录吗？
+delete_text = 两张球台将恢复为默认分数。
+
+[dex]
+title = 宝可梦图鉴
+caught = 已捕获
+by_link = 联机获得
+seen = 已遇见
+unseen = 未遇见
+caught_count = 已捕获 {count}/{all}
+seen_count = 已遇见 {count}
+height = 身高
+weight = 体重
+category = 分类
+not_seen = 你还没有遇见过这只宝可梦。
+not_caught = 捕获后即可查看完整图鉴说明。
+read = 阅读图鉴
+page = 页面
+entry = 词条
+delete = 要清空图鉴吗？
+delete_text = 所有已遇见和已捕获的记录都会被清除。
+ruby_sapphire = 红宝石与蓝宝石
+red_blue = 红版与蓝版
+
+[language]
+badge = 语言
+step = 语言
+title = 选择语言
+later = 之后可以随时在设置中更改。
+system = 系统语言
+soon = 敬请期待
+
+[rom]
+badge = 游戏 ROM
+step = 游戏
+title = 需要提供你自己的 ROM
+why = 本程序不包含原版游戏。请选择你的美版《宝可梦弹珠台 红宝石·蓝宝石》.gba 文件。
+choose = 选择文件
+once = 仅读取一次，不会修改或上传你的文件。
+drop = 也可以直接将文件拖入此窗口。
+again = 需要重新提供 ROM
+again_text = 游戏数据已损坏且无法修复。请重新选择你的 ROM，原有存档会被保留。
+list = 选择文件
+above = 上一级文件夹
+empty = 此处没有 .gba 文件或文件夹。
+checking = 正在校验 ROM…
+preparing = 正在准备球台…
+moment = 仅首次需要稍等片刻。
+ready = ROM 校验通过！
+ready_text = 以后不会再要求提供 ROM。
+last = 正在进行最后准备…
+last_text = 仅首次需要稍等片刻。
+stop = 要现在停止吗？
+stop_text = 当前进度会丢失，需要重新选择文件。你的 ROM 不会被改动。
+stop_yes = 停止
+stop_no = 继续
+another = 重选文件
+try_again = 重试
+close = 关闭游戏
+not_game = 这不是目标游戏
+not_game_text = “{file}”不是《宝可梦弹珠台 红宝石·蓝宝石》。
+region = 这是其他地区版本
+region_text = 你的文件是 {region} 版本，需要美版（代号 BPPE）。
+cut = 文件不完整
+cut_text = 当前仅有 {have}，完整大小应为 {total}。请重新从原版提取后再试。
+long = 文件过大
+long_text = 文件超过了原版的 8 MB，说明 ROM 已被修改。需要原版无修改的镜像。
+changed = 不是原版镜像
+changed_text = ROM 已损坏或经过修改（如汉化、金手指或补丁）。需要与原版完全一致的镜像。
+zip = 文件处于压缩包内
+zip_text = 请先从“{file}”中解压出 .gba 文件再选择。
+unopened = 无法打开文件
+unopened_text = 文件已不存在，或没有读取权限。
+unread = 无法完整读取文件
+unread_text = 读取中途失败。请检查存储卡或磁盘，或将文件复制到其他位置后再试。
+space = 存储空间不足
+space_text = 游戏需要 {size} 可用空间来保存数据。请清理空间后重试。
+folder = 无法保存游戏数据
+folder_text = 目标文件夹无法写入。请检查权限，或确认存储卡未锁定：
+memory = 内存不足
+memory_text = 请关闭其他程序后重试。
+applet = 请通过游戏启动
+applet_text = 本游戏需要主机的全部内存。请关闭本程序，按住 R 键启动任意游戏，再从自制菜单中打开。每次都需如此，相册模式内存不足。
+pack = 无法打开游戏数据
+pack_text = 请关闭可能正在占用它的其他程序后重试。
+failed = 无法完成准备
+failed_text = 准备游戏时发生错误。请重试；若问题持续，请查看 log.txt 了解原因。
+
+[pick]
+window = 请在打开的窗口中选择文件。
+searching = 正在 SD 卡中搜索…
+found = 已在 SD 卡中找到
+browse = 浏览文件夹
+drives = 磁盘
+filter_gba = Game Boy Advance ROM
+filter_all = 所有文件
+
+[gameboy]
+badge = GAME BOY 球台
+title = 这些球台需要对应的 ROM
+why = 这是 Game Boy Color《宝可梦弹珠台》的球台。请选择你的美版 .gbc 文件。
+empty = 此处没有 .gbc、.gb 文件或文件夹。
+not_game_text = “{file}”不是 Game Boy Color《宝可梦弹珠台》。
+region_text = 你的文件是 {region} 版本，需要美版（代号 VPHE）。
+long_text = 文件超过了原版的 1 MB，说明 ROM 已被修改。需要原版无修改的镜像。
+zip_text = 请先从“{file}”中解压出 .gbc 文件再选择。
+filter = Game Boy Color ROM
+red = 红版
+blue = 蓝版
+console = GAME BOY COLOR
+page = 红版与蓝版
+page_back = 红宝石与蓝宝石
+add = 添加 ROM
+add_text = 要游玩这些球台，请添加你的 Game Boy Color《宝可梦弹珠台》ROM。
+saved = 已有存档
+go_on = 继续
+new = 新游戏
+save_help = 游戏进度已保存，可从此球台继续游玩。
+unsaved = 无法保存游戏，请清理空间。关闭后本局进度将会丢失。
+step = Game Boy
+offer = 你也有 Game Boy 版吗？
+offer_why = 添加你的 Game Boy Color《宝可梦弹珠台》ROM 即可解锁红版与蓝版球台。此项可选，之后也可在设置中添加。
+skip = 暂不添加
+row = Game Boy 球台
+row_help = 使用 Game Boy Color ROM 解锁红版与蓝版球台，并在缺少时下载对应的 3D 模型。
+row_help_rom = 使用 Game Boy Color ROM 解锁红版与蓝版球台。
+none_title = 添加红版与蓝版球台
+none_why = 需要你的 Game Boy Color《宝可梦弹珠台》ROM。
+left_title = 缺少对应的 3D 模型
+left_why = 你现在已经可以在经典模式下玩红版与蓝版了。
+done_title = 已全部就绪
+done_why = 选择球台时，红版与蓝版就在红宝石与蓝宝石旁边。
+rom_row = 游戏 ROM
+rom_here = 已添加
+rom_none = 未添加
+models_row = 3D 模型
+models_here = 已下载
+models_none = 待下载：{size}
+models_part = 剩余 {left} / {total}
+models_get = 下载（{size}）
+
+[models]
+badge = 3D 模型
+step = 模型
+title = 3D 宝可梦模型
+why = 游玩需要这些模型，只需下载一次：{size}。
+why_both = 游玩需要这些模型，Game Boy 球台也有专属模型，只需下载一次：{size}。
+gb_title = Game Boy 3D 宝可梦模型
+gb_why = 用于红版与蓝版球台，未下载时也可以经典模式游玩。只需下载一次：{size}。
+download = 下载
+go_on = 继续下载
+try_again = 重试
+part_here = 已下载 {have} / {total}
+by_hand = 若无网络，请手动将 {file} 复制到：
+connecting = 正在连接…
+downloading = 正在下载 3D 宝可梦模型…
+checking = 正在校验文件…
+ready = 已就绪！
+progress = {have} / {total}
+percent = {number}%
+stop = 停止
+failed = 下载未能完成
+no_connection = 网络未连接。请检查网络后重试，已下载的部分会被保留。
+date = 设备日期或时间不正确。请校准后再试。
+server = 服务器暂时没有该文件。请稍后重试，或检查游戏更新。
+disk = 无法保存文件。请清理存储空间后重试。
+wrong = 下载的文件校验不通过。请重试，或检查游戏更新。
+wrong_copy = 游戏文件夹中的 {file} 已损坏或版本不匹配。
+
+[update]
+badge = 更新
+row = 检查更新
+row_help = 立即检查游戏新版本并安装。
+row_help_page = 立即检查游戏新版本，需自行下载并安装。
+check = 检查
+auto = 自动检查更新
+auto_help = 每次启动时检查一次是否有新版本，不会发送任何个人信息。
+corner = 有新版本 {version}
+looking = 正在检查新版本…
+latest = 已是最新版本
+latest_why = 当前版本为 {version}。
+unknown = 无法检查更新
+unknown_why = 网络未连接，或暂时无法获取新版本信息。
+found = 发现新版本 {version}
+found_why = 你当前为 {version}。存档、设置和模型都会保留。
+get = 更新（{size}）
+page_why = 当前版本无法自动替换，请前往发布页下载新版本：
+page_why_macos = 请从发布页下载新版应用并替换“应用程序”中的旧版，存档会保留。
+page_why_ios = 请从发布页下载新版 IPA 并直接覆盖安装，不要卸载旧版，存档会保留。
+open_page = 打开发布页
+not_now = 稍后再说
+downloading = 正在下载新版本…
+server = 服务器暂时没有该文件，请稍后重试。
+wrong = 下载的文件校验不通过，未执行安装，请稍后重试。
+ready = 版本 {version} 已就绪
+restart = 立即重启
+restart_why = 游戏将关闭并自动重启至新版本。
+install = 安装
+install_why = 安装前 Android 会弹出确认提示并关闭游戏，安装完成后重新打开即可。
+installing = 正在安装版本 {version}…
+refused = 未完成安装
+refused_why = Android 未能完成安装，或已被取消。将继续使用当前版本。
+went_back = 无法安装新版本
+went_back_why = 已恢复至版本 {version}，所有数据完好无损。之后可在设置中重试。
+ok = 确定
+
+[news]
+badge = 更新日志
+row = 更新日志
+row_help = 查看本版本带来的新变化。
+version = 版本 {version}
+
+[options]
+title = 设置
+tab_game = 游戏
+tab_controls = 操控
+tab_sound = 声音
+tab_picture = 画面
+tab_camera = 视角
+tab_room = 房间
+tag_gba = GBA
+tag_new = 新
+tag_pc = 仅限 PC
+change = 更改
+set = 设置
+restore = 恢复默认
+play = 播放
+press_button = 请按一个按键
+off = 关
+on = 开
+card_game = 语言与按键提示会立即生效；球台宝可梦与背景将在下一局生效。
+card_touch = 更改会实时显示在球台上。游玩时点击暂停键即可打开包含这些设置的菜单。
+card_pad = 更改会实时显示在球台上。游玩时按 {key} 可直接呼出设置并实时预览。
+sound_test = 音效测试
+sound_tap = 点击曲目即可试听
+sound_pick = 选择曲目并按下确认
+
+[controls]
+gba_buttons = 按键方案 · {setup}
+own = 自定义
+on_this_port = 本移植版新增
+left_flipper = 左挡板
+right_flipper = 右挡板
+nudge_left = 向左晃台
+nudge_right = 向右晃台
+nudge_up = 向上晃台
+flippers = 挡板
+nudge = 晃台
+zoom = 缩放
+options = 设置
+fingers = 触屏操作
+finger_flippers = 屏幕底部左/右侧
+finger_nudge = 轻点左/右两侧或中间
+finger_look = 拖动屏幕中间
+finger_zoom = 双指捏合缩放
+finger_tilt = 双指上下滑动
+look = 上下移动球台视野
+tilt = 调整视角倾角
+
+[guide]
+step = {step} / {steps}
+paused = 已暂停
+launch = 发射弹球
+launch_touch = 按住屏幕右下角，松开即可发射弹球。
+launch_buttons = 按住按键，松开即可发射弹球。
+launch_keys = 按住按键，松开即可发射弹球。
+hold = 按住 · 松开
+flippers = 挡板操作
+flippers_touch = 点击屏幕左下角或右下角，分别控制左右挡板。
+flippers_buttons = 两个按键分别控制左右挡板。
+flippers_keys = 两个按键分别控制左右挡板。
+nudge = 晃动球台
+nudge_touch = 快速轻点左右两侧可向对应方向晃台，轻点中间则向上晃台。
+nudge_buttons = 弹球偏离时，晃动球台以微调路线。
+nudge_sides = 向左或向右晃台
+camera = 视角调整
+camera_text = 试着调整看看，你的视角偏好会保留到下一局。
+camera_text_follow = 试着调整看看。拉近时视角会跟随弹球，偏好会保留到下一局。
+skip = 跳过引导
+
+[opt]
+language = 语言
+language_help = 菜单和游戏文本的显示语言。
+pokemon = 球台宝可梦
+pokemon_help = 使用 3D 模型（若有），或保留原版像素精灵。
+pokemon_sprites = 原版精灵
+pokemon_3d = 3D 模型
+backgrounds = 球台背景
+backgrounds_help = 独立于像素滤镜，选择球台的绘制风格。
+backgrounds_original = 原版
+backgrounds_remastered = 重制版
+hints = 按键提示
+hints_help = 在屏幕底部显示当前可用的按键提示。
+motion = 减弱动态效果
+motion_help = 用淡入淡出替代精灵球转场，取消本界面的弹性动画，并减弱视角追球幅度。
+setup = 按键方案
+setup_help = 提供 GBA 四套预设与自定义方案。所有方案中 {flippers} 控制挡板、{nudge} 晃台，除非另行改键。
+setup_own = 自定义
+left_flipper = 左挡板
+right_flipper = 右挡板
+nudge_left = 向左晃台
+nudge_right = 向右晃台
+nudge_up = 向上晃台
+bind_help = 先按 {a}，再按下新按键（或组合键）。按 {start} 取消。
+touch = 触屏控制
+touch_help = 屏幕分区控制挡板与晃台，拖动与捏合调整视角。
+touch_only = 屏幕分区控制挡板与晃台。仅用触屏时保持开启，连接手柄后可关闭。
+touch_handheld = 掌机模式下可用屏幕分区控制挡板与晃台、拖动与捏合调视角；底座模式不支持触屏。
+shoulders = 球台中的 {keys} 键
+shoulders_help = 晃台：{keys} 向各自方向晃台，同时按则向上晃台。缩放改由摇杆按下 {sticks} 控制。
+shoulders_keys = 缩放：拉近或拉远视角。晃台：向两侧或同时向上晃台；此时缩放可在“视角”页调整。
+shoulders_zoom = 缩放
+shoulders_nudge = 晃台
+swap = 互换 A/B 与 X/Y
+swap_help = 适用于确认键在右侧的手柄。当前由 {a} 确认、{b} 返回。
+rumble = 震动
+rumble_help = 如同原版，手柄会随弹球碰撞产生震动反馈。
+rumble_phone = 手柄会随弹球碰撞震动；触屏游玩时手机也会震动反馈。
+rumble_low = 弱
+rumble_medium = 中
+rumble_high = 强
+volume = 音量
+volume_help = 整个游戏的总体音量。
+menu_sounds = 菜单音效
+menu_sounds_help = 新菜单界面的专属音效（切换标签、开关、转场）。
+classic_music = 经典原声
+classic_music_help = 使用原版音乐替代重制配乐。经典模式下始终使用原版音乐。
+music_test = 音乐测试
+music_test_help = 游戏内置的 34 首乐曲。按 {key} 播放。
+music_test_touch = 游戏内置的 34 首乐曲。
+sound_test = 音效测试
+sound_test_help = 游戏内置的 184 个音效。按 {key} 播放。
+sound_test_touch = 游戏内置的 184 个音效。
+default_look = 恢复默认外观
+default_look_help = 将画面、特效和房间恢复为默认设置，保留当前视角。
+head_quality = 画质
+resolution = 分辨率
+resolution_screen_help = 球台渲染分辨率；自动模式跟随屏幕分辨率。
+resolution_auto = 自动
+resolution_window_help = 按窗口尺寸或屏幕分辨率渲染。
+resolution_window = 窗口尺寸
+display = 显示模式
+display_help = 切换全屏或窗口模式（F11）。
+display_window = 窗口
+display_full = 全屏
+orientation = 屏幕方向
+orientation_help = 掌机模式下“自动”随主机旋转；底座模式始终为横屏。
+orientation_auto = 自动
+orientation_landscape = 横屏
+orientation_portrait = 竖屏
+antialias = 抗锯齿
+antialias_help = 平滑 3D 模型的边缘锯齿。
+art = 像素艺术
+art_help = 锐利：原版像素。高清：重绘平滑边缘。自动：大屏启用高清。
+art_switch_help = 锐利：原版像素。平滑：柔化边缘（底座模式启用高清）。
+art_sharp = 锐利
+art_smooth = 平滑
+art_auto = 自动
+head_effects = 特效
+lights = 球台灯光
+lights_help = 亮起的指示灯会发光并照亮周围台面。
+bloom = 泛光
+bloom_help = 为高亮灯光添加光晕效果。
+bloom_low = 低
+bloom_high = 高
+shadows = 阴影
+shadows_help = 坡道、墙壁、挡板和弹球会投射阴影（快速模式边缘较硬）。
+shadows_soft = 柔和
+shadows_fast = 快速
+occlusion = 环境光遮蔽
+occlusion_help = 在物体表面交界处添加柔和暗影。
+reflections = 弹球反射
+reflections_help = 弹球表面会反射球台与房间景象。
+trail = 运动拖尾
+trail_help = 弹球高速移动时留下淡淡轨迹。
+glass = 玻璃反光
+glass_help = 球台上方玻璃盖板的反光效果。
+vignette = 暗角
+vignette_help = 让画面四角略微变暗。
+colour = 色彩风格
+colour_help = 调整整体画面的色调倾向。
+colour_neutral = 中性
+colour_vivid = 鲜艳
+colour_warm = 暖色
+colour_cool = 冷色
+head_classic = 经典模式
+classic_size = 画面大小
+classic_size_help = 放大原版像素画面。自动模式尽量完整显示球台且不过小。
+classic_size_auto = 自动
+classic_back = 边框背景
+classic_back_help = 球台四周的背景：精灵球、模糊球台、纯色或纯黑。
+classic_back_balls = 精灵球
+classic_back_blur = 模糊球台
+classic_back_plain = 纯色
+classic_back_black = 纯黑
+classic_filter = 滤镜
+classic_filter_help = 叠加在原版像素上的效果：掌机像素格、电视扫描线或柔化边缘。无则保持原样。
+classic_filter_none = 无
+classic_filter_grid = 像素格
+classic_filter_lines = 扫描线
+classic_filter_smooth = 柔化
+view = 视野范围
+view_help = “球台”铺满屏幕，“整机”会同时显示顶部计分板。
+view_playfield = 球台
+view_machine = 整机
+head_main_tables = 红宝石与蓝宝石
+head_bonus_boards = 奖励台
+tilt = 倾角
+tilt_help = 视角倾斜度（游玩时按住十字键上/下）。
+tilt_keys = 视角倾斜度（游玩时按住方向键上/下）。
+tilt_plain = 视角倾斜度。
+tilt_touch = 视角倾斜度（游玩时双指上下滑动）。
+zoom = 缩放
+zoom_help = 游玩时按住 {keys} 缩放。
+zoom_plain = 镜头拉近程度。
+zoom_touch = 游玩时双指捏合缩放。
+height = 高度
+height_help = 上下平移球台视野（游玩时推右摇杆上/下）。
+height_keys = 上下平移球台视野（游玩时按 {keys}）。
+height_touch = 上下平移球台视野（游玩时拖动屏幕）。
+launch_camera = 发射镜头
+launch_camera_help = 镜头拉远并出现手部拉动发射杆；关闭则镜头静止，仅发射杆移动。
+follow_ball = 镜头追球
+follow_ball_help = 视野装不下整张球台时镜头会跟随弹球，移开后也会自动回正；关闭则停在原处。
+background_black = 纯黑
+background_arcade = 街机厅
+background_beach = 丰缘海滩
+background_night = 夜空
+background_neon = 霓虹街机
+background_manor = 幽灵洋馆
+background_safari = 狩猎森林
+background_ice = 浮冰
+background_trench = 海沟
+background_volcano = 火山
+background_sky_pillar = 天空之柱
+background_hall_of_fame = 名人堂
+background_littleroot = 未白镇
+background_bedroom = 训练家卧室
+blur = 边缘模糊
+blur_help = 柔化 3D 场景的边缘。
+blur_soft = 柔和
+blur_strong = 强烈
+backbox = 顶部计分屏
+backbox_help = 在机台顶部屏幕显示分数（仅整机视野）。
+cabinet_screen = 实时机台屏幕
+cabinet_screen_help = 商店和进化选择直接在机台屏幕上显示，镜头切至正面；关闭则按旧版方式叠在球台上。
+
+[credits]
+title = 制作人员
+row = 制作人员
+row_help = 查看原作、本移植版、3D 宝可梦模型、依赖库、字体、音效与完整许可协议。
+open = 查看
+scroll = 滚动
+section = 章节
+fan_port = 本作为《宝可梦弹珠台 红宝石·蓝宝石》的爱好者移植版，与任天堂、Creatures Inc.、GAME FREAK inc. 及宝可梦公司无任何关联，严禁用于商业用途。
+head_game = 原作游戏
+game_makers = 由 Jupiter 开发，任天堂与宝可梦公司发行。
+head_port = 本移植版
+port_licence = 本移植版原创部分采用 CC BY-NC-SA 4.0 协议：可署名共享与修改，不得商用，且衍生作品须采用相同协议。不包含原作、反编译代码、3D 模型与第三方库。
+ai = 本移植版开发过程中使用了 AI 工具，详情见仓库中的 AI_DISCLOSURE.md。
+head_decomp = 反编译项目
+decomp = 游戏核心逻辑编译自该项目。其未声明协议，此处仅作署名，不重新授权。
+sound_engine = 音频引擎采用社区移植的 GBA 音乐引擎 C 语言版本：
+head_models = 3D 宝可梦模型
+models = 每个模型保留原作者的许可协议。游戏会对其进行摆姿、裁剪、重绘、简化与转换，部分协议禁止商用。仓库中的 MODELS.md 列出了每个模型的出处。
+models_missing = 以下模型归各自原作者所有（其文件未注明作者与协议），并最终归宝可梦公司、任天堂与 GAME FREAK 所有：
+head_scenery = 未白镇场景
+scenery = 未白镇、101 号道路与古玫镇来自 Emerald 3DS 的体素场景与树木，采用 CC BY-NC-SA 4.0 协议。
+head_libraries = 第三方库
+head_fonts = 字体
+head_tools = 构建工具
+head_sounds = 音效
+sounds_rest = 其余所有音效与音乐均来自原作，提取自玩家自己的 ROM。
+music = 为本移植版制作的重制原声音乐：
+sounds_rest_remastered = 其余所有音效以及未重制的乐曲均来自原作，提取自玩家自己的 ROM。
+head_texts = 许可协议全文
+texts = 随本游戏附带的各项许可协议完整文本。
+
+[collection]
+menu = 收藏
+title = 收藏
+tab_backgrounds = 背景
+tab_hands = 手部样式
+use = 使用
+in_use = 使用中
+locked = 未解锁
+unlocked = 已解锁
+now_in_use = 已切换为：{name}
+from_start = 初始自带。
+no_background = 无背景：仅显示纯黑底色上的机台。
+species = 捕获 {count} 种不同的宝可梦。
+species_progress = {have} / {count} 种
+score = 单局在任意球台达到 {points} 分。
+score_progress = 你的最高分：{points}
+beat_dusclops = 在夜巡灵奖励台击败夜巡灵。
+beat_kecleon = 在变隐龙奖励台击败变隐龙。
+clear_spheal = 通关海豹球奖励台。
+beat_kyogre = 在盖欧卡奖励台击败盖欧卡。
+beat_groudon = 在固拉多奖励台击败固拉多。
+beat_rayquaza = 在烈空坐奖励台击败烈空坐。
+all_backgrounds = 解锁其余所有背景。
+backgrounds_progress = {have} / {count} 个背景
+not_yet = 尚未达成
+done = 已达成
+hand_usual = 经典手部
+hand_generation = 第 {number} 世代
+
+[unlock]
+new_background = 解锁新背景！
+new_hand = 解锁新手部样式！
+in_collection = 已加入你的收藏。
+skip_all = 全部跳过

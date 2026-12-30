@@ -54,7 +54,7 @@ BLANK = {' ': None, ' ': None, ' ': None, '　': None, '­': 0.0}
 BIG = 192          # render size (pixels per em)
 SCALE = 4          # atlas texels are SCALE render pixels
 SPREAD = 40        # render pixels of distance mapped to the 0..255 range
-ATLAS_W = 2048
+ATLAS_W = 4096
 MAX_ATLAS_H = 4096  # what every GPU the game runs on takes
 
 
@@ -106,7 +106,8 @@ def letters():
 
 def build(path, cjk_path, wanted):
     font = ImageFont.truetype(path, BIG)
-    cjk = ImageFont.truetype(cjk_path, BIG, index=0)
+    cjk = ImageFont.truetype(cjk_path, BIG, index=2)  # Noto Sans CJK SC
+    cjk_jp = ImageFont.truetype(cjk_path, BIG, index=0)
     ascent, descent = font.getmetrics()
     pad = SPREAD
     cell_h = (ascent + descent + 2 * pad) // SCALE
@@ -117,7 +118,7 @@ def build(path, cjk_path, wanted):
             advance = BLANK[ch] if BLANK[ch] is not None else face.getlength(ch)
             glyphs.append((ch, np.zeros((cell_h, 1), np.uint8), 0.0, advance / SCALE))
             continue
-        face = font if has(font, ch) else cjk if has(cjk, ch) else None
+        face = font if has(font, ch) else cjk if has(cjk, ch) else cjk_jp if has(cjk_jp, ch) else None
         if face is None:
             missing.append(ch)
             continue
@@ -161,7 +162,7 @@ def main():
               ' * Noto Sans: Copyright 2022 The Noto Project Authors\n'
               ' * (https://github.com/notofonts/latin-greek-cyrillic), licensed under the\n'
               ' * SIL Open Font License, Version 1.1 (https://openfontlicense.org).\n'
-              ' * The Japanese letters, from Noto Sans CJK JP (https://github.com/notofonts/noto-cjk):\n'
+              ' * The CJK letters, from Noto Sans CJK SC/JP (https://github.com/notofonts/noto-cjk):\n'
               ' * Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name\n'
               ' * \'Source\', under the same licence. */\n')
     out.write(f'#define FE_FONT_EM {BIG / SCALE:.2f}f /* atlas texels per em */\n')

@@ -61,10 +61,10 @@ new start; run es_MX.UTF-8 '20 START\n23 -'
 check "another country's Spanish; START as A" 'asked && kept 1 && played'
 new english; run en_GB.UTF-8 "$A"; check "English" 'asked && kept 0 && played'
 new down; run en_US.UTF-8 "10 DOWN\n13 -\n$A"; check "down: Spanish" 'kept 1 && played'
-new wrap; run en_US.UTF-8 "10 UP\n13 -\n$A"; check "up from the first: the last, Japanese" 'kept 6 && played'
+new wrap; run en_US.UTF-8 "10 UP\n13 -\n$A"; check "up from the first: the last, Simplified Chinese" 'kept 7 && played'
 new around; run en_US.UTF-8 "6 DOWN\n9 -\n12 DOWN\n15 -\n$A"; check "down twice: French" 'kept 2 && played'
 # (settings number: the line in texts/languages.txt)
-for case in fr_FR.UTF-8:2 de_AT.UTF-8:3 it_IT.UTF-8:4 pt_BR.UTF-8:5 pt_PT.UTF-8:5 ja_JP.UTF-8:6 zh_CN.UTF-8:0 C:0 :0; do
+for case in fr_FR.UTF-8:2 de_AT.UTF-8:3 it_IT.UTF-8:4 pt_BR.UTF-8:5 pt_PT.UTF-8:5 ja_JP.UTF-8:6 zh_CN.UTF-8:7 C:0 :0; do
     system=${case%:*}
     new "system-${system:-none}"; run "$system" "$A"; check "a system in \"$system\": language ${case##*:}" "asked && kept ${case##*:} && played"
 done
@@ -87,17 +87,17 @@ new argument; run es_ES.UTF-8 '' language=0; check "language= in the arguments: 
 # controls off, as they are at first but on Android.
 tap() { printf '%d TOUCH 0 down %s\\n%d TOUCH 0 up %s\\n' "$1" "$2" $(($1 + 3)) "$2"; }
 finger() { new "$1"; echo 'touch 1' >"$DATA/settings.txt"; }
-finger tap; run en_US.UTF-8 "$(tap 10 '.5 .381')"
+finger tap; run en_US.UTF-8 "$(tap 10 '.5 .3565')"
 check "a tap on Spanish chooses it, and waits" 'asked && waits'
-run en_US.UTF-8 "$(tap 10 '.5 .381')$(tap 25 '.91 .928')"
+run en_US.UTF-8 "$(tap 10 '.5 .3565')$(tap 25 '.91 .928')"
 check "   and the button goes on" 'asked && kept 1 && played'
-finger tap-french; run en_US.UTF-8 "$(tap 10 '.5 .455')$(tap 25 '.91 .928')"
+finger tap-french; run en_US.UTF-8 "$(tap 10 '.5 .4213')$(tap 25 '.91 .928')"
 check "a tap on French chooses it" 'kept 2 && played'
 finger tap-quit; run en_US.UTF-8 "$(tap 10 '.79 .928')"
 check "the other button leaves" '[ $STATUS = 0 ] && asked && ! waits && unsaved'
-finger tap-portrait; run en_US.UTF-8 "$(tap 10 '.5 .3875')$(tap 25 '.6 .959')" PINBALL_SIZE=360x640
+finger tap-portrait; run en_US.UTF-8 "$(tap 10 '.5 .3651')$(tap 25 '.6 .959')" PINBALL_SIZE=360x640
 check "the same in 9:16" 'asked && kept 1 && played'
-new untouched; run en_US.UTF-8 "$(tap 10 '.5 .381')$(tap 25 '.92 .941')"
+new untouched; run en_US.UTF-8 "$(tap 10 '.5 .3565')$(tap 25 '.92 .941')"
 check "the same with the touch controls off, on the buttons' names" 'asked && kept 1 && played'
 new tap-choose; run en_US.UTF-8 "$(tap 10 '.74 .941')"
 check "a tap on the arrows' name does nothing" 'asked && waits'

@@ -12,7 +12,7 @@ static const struct
 } kRows[] = {
     {"en", "English"},  {"es", "Español"},  {"fr", "Français"},
     {"de", "Deutsch"},  {"it", "Italiano"}, {"pt-BR", "Português (Brasil)"},
-    {"ja", "日本語"},
+    {"ja", "日本語"},   {"zh-CN", "简体中文"},
 };
 #define ROWS ((int)(sizeof(kRows) / sizeof(kRows[0])))
 
@@ -103,9 +103,9 @@ static void Draw(void)
     FeStepCard c = FeStep_Card(FeText(TX_LANGUAGE_BADGE), 1, FeText(TX_LANGUAGE_STEP), 780, 1080);
     /* (On a 4:3 tablet the card, and so its rows, are lower.) */
     float cx = c.cx, w = gFeUi.land ? 800 : c.cw - 120;
-    float h = gFeUi.land ? 70 : 100 - (1080 - c.ch) / ROWS, step = h + (gFeUi.land ? 10 : 14);
-    float size = gFeUi.land ? 34 : fminf(40, h * .6f), left = cx - w / 2 + 40, right = cx + w / 2 - 30;
-    float title = c.top + (gFeUi.land ? 64 : 90), first = title + (gFeUi.land ? 48 : 70) + h / 2;
+    float h = gFeUi.land ? 62 : 86 - (1080 - c.ch) / ROWS, step = h + (gFeUi.land ? 8 : 12);
+    float size = gFeUi.land ? 32 : fminf(38, h * .58f), left = cx - w / 2 + 40, right = cx + w / 2 - 30;
+    float title = c.top + (gFeUi.land ? 56 : 80), first = title + (gFeUi.land ? 44 : 60) + h / 2;
     int chosen = Chosen();
 
     S.at = gNxSettings.reduceMotion ? (float)chosen : FeUi_Approach(S.at, (float)chosen, .06f);
