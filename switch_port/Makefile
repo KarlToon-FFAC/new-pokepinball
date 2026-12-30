@@ -223,7 +223,7 @@ GAME_CFLAGS := $(CFLAGS) $(if $(filter android mac,$(PLATFORM)),,$(GAME_LENIENT)
 # (nx_rom*.c: reading the player's ROM, nx_models_get.c and the next three:
 # getting the models; fe_language.c, fe_rom.c, fe_step.c: the first run's screens; for ROM_DATA=import.
 # fe_step.c, their card, also for a build with screens of its own.)
-PLATFORM_SRCS := $(filter-out $(GFX_EXCLUDE) $(if $(IMPORT),,src/nx_rom% src/nx_models_get.c src/nx_http.c src/nx_http_win.c src/nx_fetch.c src/nx_sha256.c src/nx_ed25519.c src/nx_update.c src/nx_update_install.c src/fe_models.c src/fe_language.c src/fe_update.c),$(wildcard src/*.c))
+PLATFORM_SRCS := $(filter-out $(GFX_EXCLUDE) $(if $(IMPORT),,src/nx_rom% src/nx_models_get.c src/nx_http.c src/nx_http_win.c src/nx_fetch.c src/nx_sha256.c src/nx_ed25519.c src/nx_update.c src/nx_update_install.c src/nx_apk_patch.c src/fe_models.c src/fe_language.c src/fe_update.c),$(wildcard src/*.c))
 # Platform code kept in another port's folder (android_port/src).
 EXTRA_PLATFORM_SRCS ?=
 # (Objective-C, macOS's: NAME.m.o, so that a NAME.c beside it keeps NAME.o.)
@@ -612,7 +612,7 @@ comma := ,
 $(BUILD)/nx_version.h: FORCE
 	@mkdir -p $(dir $@)
 	{ echo '/* Made from product.mk. */'; echo '#define NX_GAME_VERSION "$(GAME_VERSION)"'; \
-	  echo '#define NX_GAME_VERSION_NUMBERS $(subst .,$(comma) ,$(GAME_VERSION))'; \
+	  echo '#define NX_GAME_VERSION_NUMBERS $(subst .,$(comma) ,$(firstword $(subst -, ,$(GAME_VERSION))))'; \
 	  echo '#define NX_GAME_VERSION_CODE $(GAME_VERSION_CODE)'; \
 	  echo '#define NX_GAME_VERSION_TEXT "$(GAME_VERSION) ($(GAME_VERSION_CODE))"'; \
 	  echo '#define NX_GAME_SITE "$(GAME_SITE)"'; \

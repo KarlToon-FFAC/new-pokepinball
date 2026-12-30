@@ -91,7 +91,7 @@ def main():
         PROBLEMS.append('product.mk: the name is written "Poké", with its accent')
 
     # The version: three numbers and a number, that the builds take from there.
-    if not re.fullmatch(r'\d+\.\d+\.\d+', version) or not re.fullmatch(r'[1-9]\d*', p['GAME_VERSION_CODE']):
+    if not re.fullmatch(r'\d+\.\d+\.\d+(?:-T[1-9]\d*)?', version) or not re.fullmatch(r'[1-9]\d*', p['GAME_VERSION_CODE']):
         PROBLEMS.append('product.mk: GAME_VERSION is three numbers (1.2.3), GAME_VERSION_CODE one')
     if '#define NX_GAME_VERSION' in read('switch_port/include/nx_product.h'):
         PROBLEMS.append('switch_port/include/nx_product.h: the version by hand (nx_version.h has it)')

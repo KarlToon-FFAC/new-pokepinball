@@ -219,6 +219,14 @@ int NxAndroid_InstallAnswer(void)
     return Ask("installAnswer", "()I", NULL, 0);
 }
 
+bool NxAndroid_SourceApkPath(char *out, size_t size)
+{
+    if (out == NULL || size == 0)
+        return false;
+    out[0] = 0;
+    return Ask("sourceApkPath", "()Ljava/lang/String;", out, size) >= 0 && out[0] != 0;
+}
+
 /* nx_http.h by Java's HttpURLConnection (ModelsDownload.java): libcurl is not
  * part of Android. */
 int NxHttp_Get(const char *url, int64_t from, bool test, const NxHttpSink *sink)

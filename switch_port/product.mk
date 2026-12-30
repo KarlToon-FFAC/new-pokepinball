@@ -17,8 +17,8 @@ GAME_AUTHOR := ZallaxDev
 # The version, always three numbers, and the build's number (Android's
 # versionCode): raise that one with every build given out. The title screen
 # shows both.
-GAME_VERSION := 2.0.3
-GAME_VERSION_CODE := 6
+GAME_VERSION := 2.0.3-T1
+GAME_VERSION_CODE := 7
 ANDROID_ID := dev.zallax.newpokepinball
 # The macOS app's bundle identifier (macos_port/Info.plist.in).
 MACOS_ID := dev.zallax.newpokepinball

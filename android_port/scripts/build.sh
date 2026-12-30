@@ -67,5 +67,51 @@ TASK="assemble${VARIANT^}"
 rm -rf "$ANDROID_PORT/app/build/outputs/apk/$VARIANT"
 gradle --no-daemon -q "$TASK"
 APK="$(ls "$ANDROID_PORT/app/build/outputs/apk/$VARIANT/"*.apk | head -1)"
-cp "$APK" "$APK_OUT"
+if [ "$VARIANT" = release ] && [ -n "${ANDROID_KEYSTORE:-}" ]; then
+    BT_DIR="$(ls -d "$ANDROID_SDK_ROOT/build-tools/"* 2>/dev/null | sort -V | tail -n1)"
+    ZIPALIGN="$BT_DIR/zipalign"
+    APKSIGNER="$BT_DIR/apksigner"
+    [ -x "$ZIPALIGN" ] && [ -x "$APKSIGNER" ] || { echo "zipalign/apksigner missing in $BT_DIR" >&2; exit 1; }
+    APK_RAW="$ANDROID_PORT/build/.raw-$SUFFIX-$VARIANT.apk"
+    APK_ALIGNED="$ANDROID_PORT/build/.aligned-$SUFFIX-$VARIANT.apk"
+    rm -f "$APK_RAW" "$APK_ALIGNED" "$APK_OUT" "$APK_OUT.idsig"
+    cp "$APK" "$APK_RAW"
+    # Strip any existing JAR signature files before aligning so apksigner writes clean v1+v2+v3
+    zip -q -d "$APK_RAW" 'META-INF/*.MF' 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/com/android/build/gradle/*' 'META-INF/version-control-info.textproto' 2>/dev/null || true
+    "$ZIPALIGN" -p -f -v 4 "$APK_RAW" "$APK_ALIGNED" >/dev/null
+    KEY_PASS_VAR="ANDROID_KEYSTORE_PASSWORD"
+    [ -z "${ANDROID_KEY_PASSWORD:-}" ] || KEY_PASS_VAR="ANDROID_KEY_PASSWORD"
+    "$APKSIGNER" sign \
+        --ks "$ANDROID_KEYSTORE" \
+        --ks-key-alias "$ANDROID_KEY_ALIAS" \
+        --ks-pass "env:ANDROID_KEYSTORE_PASSWORD" \
+        --key-pass "env:$KEY_PASS_VAR" \
+        --v1-signing-enabled true \
+        --v2-signing-enabled true \
+        --v3-signing-enabled true \
+        --out "$APK_OUT" \
+        "$APK_ALIGNED"
+    rm -f "$APK_RAW" "$APK_ALIGNED" "$APK_OUT.idsig"
+    # Mandatory verification: v1=true, v2=true, v3=true AND META-INF/*.MF, *.SF, *.RSA present
+    VERIFY_OUT="$("$APKSIGNER" verify --min-sdk-version 21 --verbose --print-certs "$APK_OUT")"
+    echo "$VERIFY_OUT"
+    for scheme in "v1 scheme (JAR signing): true" "v2 scheme (APK Signature Scheme v2): true" "v3 scheme (APK Signature Scheme v3): true"; do
+        echo "$VERIFY_OUT" | grep -Fq "Verified using $scheme" || {
+            echo "FATAL: APK signing verification failed (missing: $scheme)" >&2
+            rm -f "$APK_OUT"
+            exit 1
+        }
+    done
+    META_LIST="$(unzip -l "$APK_OUT" | grep 'META-INF/' || true)"
+    echo "$META_LIST" | grep -Eq 'META-INF/MANIFEST\.MF$' &&
+    echo "$META_LIST" | grep -Eq 'META-INF/[^/]+\.SF$' &&
+    echo "$META_LIST" | grep -Eq 'META-INF/[^/]+\.(RSA|DSA|EC)$' || {
+        echo "FATAL: APK missing v1 META-INF signature files (.MF/.SF/.RSA)" >&2
+        echo "$META_LIST" >&2
+        rm -f "$APK_OUT"
+        exit 1
+    }
+else
+    cp "$APK" "$APK_OUT"
+fi
 ls -l "$APK_OUT"

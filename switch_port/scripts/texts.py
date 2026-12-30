@@ -279,7 +279,8 @@ def read_news(version):
             if not 1 <= count <= NEWS_MOST:
                 wrong(1, f'{count} lines for {platform}: from 1 to {NEWS_MOST}')
         found.append((tuple(int(n) for n in name.split('.')), name, table))
-    if version not in [name for _, name, _ in found]:
+    base_version = re.sub(r'-T[1-9]\d*$', '', version)
+    if version not in [name for _, name, _ in found] and base_version not in [name for _, name, _ in found]:
         errors.append(f'texts/news/{version}.txt:1: error: version {version} does not say what it changes: '
                       'write it, in every language (the other files there say how)')
     stop_if_wrong()

@@ -39,6 +39,7 @@ bool NxAndroid_IsPicked(const char *path);
  * not installed (UpdateInstall.java). */
 bool NxAndroid_Install(const char *path, const char *sha256);
 int NxAndroid_InstallAnswer(void);
+bool NxAndroid_SourceApkPath(char *out, size_t size);
 
 /* Android's vibrators (nx_rumble.c, Rumble.java): what the device's own can
  * do (0 none, 1 on and off only, 2 with its strength, 3 knocks of the

@@ -121,6 +121,11 @@ public class PinballActivity extends SDLActivity {
         return UpdateInstall.answer();
     }
 
+    /** Path of the currently installed APK, for incremental updates (nx_update.c). */
+    public String sourceApkPath() {
+        return getApplicationInfo().sourceDir;
+    }
+
     /**
      * Controllers connected now, for the native side: what the game is
      * played with changes as soon as one comes or the last one goes.

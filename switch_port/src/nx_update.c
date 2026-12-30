@@ -12,8 +12,10 @@
 #include "nx_settings.h"
 #include "nx_update.h"
 #include "nx_update_install.h"
+#include "nx_version_cmp.h"
 #ifdef NX_PHONE
 #include "nx_android.h"
+#include "nx_apk_patch.h"
 #endif
 
 #if defined(NX_IOS)
@@ -39,8 +41,14 @@
 typedef struct
 {
     char version[24], tag[40], name[100], sha256[65];
+    NxVersion parsedVersion;
     int code;
     int64_t size; /* 0: none for this system */
+#ifdef NX_PHONE
+    bool hasPatch;
+    char patchName[100], patchSha256[65], targetSha256[65];
+    int64_t patchSize;
+#endif
 } Release;
 
 static struct
@@ -56,6 +64,12 @@ static struct
     size_t length;
     unsigned shown, played;
     bool isNew, wentBack;
+#ifdef NX_PHONE
+    char srcApkPath[700];
+    char installedSha256[65];
+    char apkPath[700];
+    char apkTmpPath[700];
+#endif
 } U;
 
 static void Set(NxUpdateState state)
@@ -94,13 +108,44 @@ static bool HasKey(void)
     return strcmp(NX_GAME_UPDATE_KEY, "none") != 0;
 }
 
+#ifdef NX_PHONE
+static bool HashFile(const char *path, char hexOut[65])
+{
+    FILE *f = fopen(path, "rb");
+    uint8_t buf[64 * 1024];
+    NxSha256 sha;
+    size_t n;
+
+    hexOut[0] = 0;
+    if (f == NULL)
+        return false;
+    NxSha256_Start(&sha);
+    while ((n = fread(buf, 1, sizeof(buf), f)) > 0)
+    {
+        if (NxFetch_Stopped(&U.fetch))
+        {
+            fclose(f);
+            return false;
+        }
+        NxSha256_Add(&sha, buf, n);
+    }
+    bool ok = !ferror(f);
+    fclose(f);
+    if (!ok)
+        return false;
+    NxSha256_Hex(&sha, hexOut);
+    return true;
+}
+#endif
+
 /* The text (ended by a 0; it is cut up). false, with why: not what it should be. */
-static bool Read(char *text, size_t size, Release *r, const char **why)
+static bool Read(char *text, size_t size, Release *r, const char *installedSha256, const char **why)
 {
     static const char kSignature[] = "\nsignature ";
     uint8_t key[32], signature[64];
     char *mark, *line, *next, digits[129];
 
+    (void)installedSha256;
     memset(r, 0, sizeof(*r));
     *why = "not an update.txt";
     if (strlen(text) != size || strncmp(text, FIRST_LINE, sizeof(FIRST_LINE) - 1) != 0)
@@ -122,7 +167,7 @@ static bool Read(char *text, size_t size, Release *r, const char **why)
     *why = "a line is not as it should be";
     for (line = text + sizeof(FIRST_LINE) - 1; *line != 0; line = next)
     {
-        char word[16], rest[8];
+        char word[24], rest[8];
         long long number;
         int used = 0;
 
@@ -130,14 +175,12 @@ static bool Read(char *text, size_t size, Release *r, const char **why)
         if (next == NULL)
             return false;
         *next++ = 0;
-        if (sscanf(line, "%15s %n", word, &used) != 1)
+        if (sscanf(line, "%23s %n", word, &used) != 1)
             return false;
         if (strcmp(word, "version") == 0)
         {
-            int a, b, c;
-
             if (sscanf(line, "version %23s%7s", r->version, rest) != 1
-                || sscanf(r->version, "%d.%d.%d%7s", &a, &b, &c, rest) != 3 || !Plain(r->version))
+                || !NxVersion_Parse(r->version, &r->parsedVersion) || !Plain(r->version))
                 return false;
         }
         else if (strcmp(word, "code") == 0)
@@ -159,8 +202,35 @@ static bool Read(char *text, size_t size, Release *r, const char **why)
                 return false;
             r->size = number;
         }
+#ifdef NX_PHONE
+        else if (strcmp(word, "android_patch") == 0)
+        {
+            int fromCode = 0;
+            char fromSha[65], pSha[65], tSha[65], pName[100];
+            uint8_t sum[32];
+
+            if (sscanf(line + used, "%9d %64s %lld %64s %64s %99s%7s",
+                       &fromCode, fromSha, &number, pSha, tSha, pName, rest) != 6
+                || fromCode <= 0 || number <= 0 || number >= 0x7fffffff
+                || !Bytes(fromSha, sum, 32) || !Bytes(pSha, sum, 32) || !Bytes(tSha, sum, 32) || !Plain(pName))
+                return false;
+            if (installedSha256 != NULL && installedSha256[0] != 0
+                && fromCode == NX_GAME_VERSION_CODE && strcmp(fromSha, installedSha256) == 0)
+            {
+                r->hasPatch = true;
+                r->patchSize = number;
+                snprintf(r->patchSha256, sizeof(r->patchSha256), "%s", pSha);
+                snprintf(r->targetSha256, sizeof(r->targetSha256), "%s", tSha);
+                snprintf(r->patchName, sizeof(r->patchName), "%s", pName);
+            }
+        }
+#endif
         /* (Other systems' packages, and what a later version may add.) */
     }
+#ifdef NX_PHONE
+    if (r->hasPatch && r->sha256[0] != 0 && strcmp(r->targetSha256, r->sha256) != 0)
+        r->hasPatch = false;
+#endif
     *why = "something is missing";
     return r->version[0] != 0 && r->code > 0 && r->tag[0] != 0;
 }
@@ -203,8 +273,11 @@ static void DropPackages(int latest)
         int code, used = 0;
         char path[900];
 
-        if (sscanf(entry->d_name, PREFIX "%d.package%n", &code, &used) != 1 || used == 0
-            || (code > NX_GAME_VERSION_CODE && (latest == 0 || code == latest)))
+        if ((sscanf(entry->d_name, PREFIX "%d.package%n", &code, &used) != 1 || used == 0)
+            && (sscanf(entry->d_name, PREFIX "%d.patch%n", &code, &used) != 1 || used == 0)
+            && (sscanf(entry->d_name, PREFIX "%d.apk%n", &code, &used) != 1 || used == 0))
+            continue;
+        if (code > NX_GAME_VERSION_CODE && (latest == 0 || code == latest))
             continue;
         snprintf(path, sizeof(path), "%s/%s", NxPlatform_DataDir(), entry->d_name);
         remove(path);
@@ -218,6 +291,8 @@ static int LookWork(void *unused)
     static const NxHttpSink kSink = {OnHead, OnData, Going, NULL};
     const char *why;
     int result;
+    NxVersion thisVer;
+    bool hasThisVer = NxVersion_Parse(NX_GAME_VERSION, &thisVer);
 
     (void)unused;
     U.length = 0;
@@ -231,7 +306,15 @@ static int LookWork(void *unused)
         Set(NX_UPDATE_UNKNOWN);
         return 0;
     }
-    if (!Read(U.text, U.length, &U.release, &why))
+#ifdef NX_PHONE
+    U.srcApkPath[0] = 0;
+    U.installedSha256[0] = 0;
+    if (NxAndroid_SourceApkPath(U.srcApkPath, sizeof(U.srcApkPath)))
+        HashFile(U.srcApkPath, U.installedSha256);
+    if (!Read(U.text, U.length, &U.release, U.installedSha256, &why))
+#else
+    if (!Read(U.text, U.length, &U.release, NULL, &why))
+#endif
     {
         NxLog_Write(NX_LOG_INFO, "update: the answer is no good: %s", why);
         Set(NX_UPDATE_UNKNOWN);
@@ -239,22 +322,29 @@ static int LookWork(void *unused)
     }
     NxLog_Write(NX_LOG_INFO, "update: the latest is %s (%d)", U.release.version, U.release.code);
     DropPackages(U.release.code);
-    if (U.release.code <= NX_GAME_VERSION_CODE)
+    if (U.release.code <= NX_GAME_VERSION_CODE
+        || (hasThisVer && NxVersion_Compare(&U.release.parsedVersion, &thisVer) < 0))
     {
         Set(NX_UPDATE_NONE);
         return 0;
     }
     U.how = NX_UPDATE_BY_HAND;
 #if !defined(NX_IOS) && !defined(NX_MACOS) /* (an app does not replace itself there: it only says so) */
-    if (HasKey() && U.release.size > 0)
-    {
 #ifdef NX_PHONE
+    /* Android in-game update ONLY uses incremental patches (never full APK). */
+    if (HasKey() && U.release.hasPatch && U.release.patchSize > 0)
+    {
         U.how = NX_UPDATE_BY_SYSTEM;
-#else
-        if (NxInstall_Able())
-            U.how = NX_UPDATE_BY_ITSELF;
-#endif
+        U.release.size = U.release.patchSize;
+        NxLog_Write(NX_LOG_INFO, "update: incremental patch available (%s, %lld bytes)",
+                    U.release.patchName, (long long)U.release.patchSize);
     }
+    else
+        NxLog_Write(NX_LOG_INFO, "update: no matching incremental patch; opening releases page");
+#else
+    if (HasKey() && U.release.size > 0 && NxInstall_Able())
+        U.how = NX_UPDATE_BY_ITSELF;
+#endif
 #endif
     if (U.how == NX_UPDATE_BY_HAND)
         NxLog_Write(NX_LOG_INFO, "update: this copy cannot replace itself");
@@ -281,12 +371,69 @@ static bool Here(void)
     return good && strcmp(hex, U.fetch.sha256) == 0;
 }
 
+#ifdef NX_PHONE
+static bool PatchGoing(void *ctx)
+{
+    return !NxFetch_Stopped((NxFetch *)ctx);
+}
+
+static bool SynthesizedHere(void)
+{
+    char hex[65];
+
+    if (NxFetch_FileSize(U.apkPath) <= 0)
+        return false;
+    SDL_AtomicSet(&U.fetch.state, NX_GET_CHECKING);
+    return HashFile(U.apkPath, hex) && strcmp(hex, U.release.targetSha256) == 0;
+}
+#endif
+
 static int DownloadWork(void *unused)
 {
-    bool ready;
+    bool ready = false;
 
     (void)unused;
+#ifdef NX_PHONE
+    if (SynthesizedHere())
+        ready = true;
+    else
+    {
+        bool patchReady = Here() || (!NxFetch_Stopped(&U.fetch) && NxFetch_Run(&U.fetch));
+        if (patchReady)
+        {
+            char synthSha[65];
+            NxPatchResult pr;
+
+            SDL_AtomicSet(&U.fetch.state, NX_GET_CHECKING);
+            pr = NxApkPatch_Apply(U.srcApkPath, U.fetch.path, U.apkTmpPath, synthSha, PatchGoing, &U.fetch);
+            if (pr == NX_PATCH_OK && strcmp(synthSha, U.release.targetSha256) == 0)
+            {
+                remove(U.apkPath);
+                if (rename(U.apkTmpPath, U.apkPath) == 0)
+                {
+                    remove(U.fetch.path);
+                    ready = true;
+                }
+                else
+                {
+                    remove(U.apkTmpPath);
+                    SDL_AtomicSet(&U.fetch.error, NX_GET_DISK);
+                }
+            }
+            else
+            {
+                remove(U.apkTmpPath);
+                if (pr != NX_PATCH_STOPPED)
+                {
+                    SDL_AtomicSet(&U.fetch.error, pr == NX_PATCH_IO_OUT ? NX_GET_DISK : NX_GET_WRONG);
+                    NxLog_Write(NX_LOG_INFO, "update: incremental patch apply failed (%d)", (int)pr);
+                }
+            }
+        }
+    }
+#else
     ready = Here() || (!NxFetch_Stopped(&U.fetch) && NxFetch_Run(&U.fetch));
+#endif
     if (ready)
         NxLog_Write(NX_LOG_INFO, "update: %s is ready", U.release.version);
     else
@@ -371,6 +518,18 @@ void NxUpdate_Download(void)
     if (State() != NX_UPDATE_FOUND || U.how == NX_UPDATE_BY_HAND)
         return;
     Join();
+#ifdef NX_PHONE
+    if (U.testUrl != NULL)
+        snprintf(U.url, sizeof(U.url), "%.*s%s", (int)(strrchr(U.testUrl, '/') + 1 - U.testUrl), U.testUrl, U.release.patchName);
+    else
+        snprintf(U.url, sizeof(U.url), "%s/releases/download/%s/%s", NX_GAME_REPOSITORY, U.release.tag, U.release.patchName);
+    U.fetch.url = U.url, U.fetch.test = U.testUrl != NULL;
+    U.fetch.size = U.release.patchSize, U.fetch.sha256 = U.release.patchSha256;
+    snprintf(U.fetch.path, sizeof(U.fetch.path), "%s/" PREFIX "%d.patch", NxPlatform_DataDir(), U.release.code);
+    snprintf(U.fetch.part, sizeof(U.fetch.part), "%s/" PREFIX "%d.patch.part", NxPlatform_DataDir(), U.release.code);
+    snprintf(U.apkPath, sizeof(U.apkPath), "%s/" PREFIX "%d.apk", NxPlatform_DataDir(), U.release.code);
+    snprintf(U.apkTmpPath, sizeof(U.apkTmpPath), "%s/" PREFIX "%d.apk.tmp", NxPlatform_DataDir(), U.release.code);
+#else
     if (U.testUrl != NULL)
         snprintf(U.url, sizeof(U.url), "%.*s%s", (int)(strrchr(U.testUrl, '/') + 1 - U.testUrl), U.testUrl, U.release.name);
     else
@@ -379,6 +538,7 @@ void NxUpdate_Download(void)
     U.fetch.size = U.release.size, U.fetch.sha256 = U.release.sha256;
     snprintf(U.fetch.path, sizeof(U.fetch.path), "%s/" PREFIX "%d.package", NxPlatform_DataDir(), U.release.code);
     snprintf(U.fetch.part, sizeof(U.fetch.part), "%s/" PREFIX "%d.package.part", NxPlatform_DataDir(), U.release.code);
+#endif
     SDL_AtomicSet(&U.fetch.state, NX_GET_CONNECTING);
     NxFetch_Rest(&U.fetch);
     Begin(DownloadWork, NX_UPDATE_COMING, NX_UPDATE_FOUND);
@@ -394,7 +554,7 @@ void NxUpdate_Install(void)
     if (State() != NX_UPDATE_READY && State() != NX_UPDATE_ASKED)
         return;
 #ifdef NX_PHONE
-    if (NxAndroid_Install(U.fetch.path, U.release.sha256))
+    if (NxAndroid_Install(U.apkPath, U.release.targetSha256))
         Set(NX_UPDATE_ASKED);
 #else
     SDL_AtomicSet(&U.fetch.state, NX_GET_CHECKING);
