@@ -85,9 +85,12 @@ android {
         }
         release {
             minifyEnabled false
-            // Without the release key, the debug key: such an APK is for
-            // testing only (switch_port/scripts/release.sh names it so).
-            signingConfig keystore ? signingConfigs.release : signingConfigs.debug
+            // When build.sh runs zipalign + apksigner post-signing, pass
+            // -PskipGradleSigning=true so Gradle outputs a pristine unsigned APK
+            // without double-signing or zip -d rewriting.
+            if (!project.hasProperty('skipGradleSigning')) {
+                signingConfig keystore ? signingConfigs.release : signingConfigs.debug
+            }
         }
     }
 
