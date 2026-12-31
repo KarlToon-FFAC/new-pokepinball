@@ -407,3 +407,15 @@ void NxRumble_Shutdown(SDL_GameController *const *pads, int count)
         NxLog_Write(NX_LOG_INFO, "rumble: the game's motor ran %u times (%u frames); sent %u times (%u frames)",
                     R.gamePulses, R.gameFrames, R.pulses, R.frames);
 }
+
+void NxRumble_FlipperClick(int side)
+{
+    if (R.quiet || Level() == 0)
+        return;
+#ifdef NX_PHONE
+    if (R.phoneKind != 0)
+        NxAndroid_FlipperHaptic(side);
+#else
+    (void)side;
+#endif
+}

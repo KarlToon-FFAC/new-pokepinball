@@ -23,6 +23,7 @@
 #include "fe_ui.h"
 #include "nx_classic.h"
 #include "nx_platform.h"
+#include "nx_rumble.h"
 #include "nx_settings.h"
 #include "nx_table.h"
 #include "nx_touch.h"
@@ -795,11 +796,17 @@ void NxTouch_Finger(int64_t id, int phase, float x, float y)
                     f = &sFingers[i];
         if (f == NULL)
             return;
+        bool leftWasHeld = CountRole(ROLE_FLIPPER_LEFT, NULL, NULL) > 0;
+        bool rightWasHeld = CountRole(ROLE_FLIPPER_RIGHT, NULL, NULL) > 0;
         memset(f, 0, sizeof(*f));
         f->down = true, f->id = id;
         f->x = f->startX = f->lastX = x, f->y = f->startY = f->lastY = y;
         f->startFrame = sFrame;
         f->role = RoleAt(f);
+        if (f->role == ROLE_FLIPPER_LEFT && !leftWasHeld)
+            NxRumble_FlipperClick(0);
+        else if (f->role == ROLE_FLIPPER_RIGHT && !rightWasHeld)
+            NxRumble_FlipperClick(1);
         if (f->role == ROLE_PAD)
             f->padKeys = PadKeysAt(x, y);
         if (f->role == ROLE_CLASSIC)
@@ -1000,10 +1007,18 @@ bool NxTouch_DeckFinger(int64_t id, int phase, float x, float y, int width, int 
 
     if (!NxTouch_Enabled() && !FeFirstRun_Active())
         return false;
+    bool leftWasHeld = false, rightWasHeld = false;
     for (int i = 0; i < MAX_FINGERS; i++)
-        if (sDeckFingers[i].down && sDeckFingers[i].id == id)
-            at = i;
-        else if (!sDeckFingers[i].down && free_ < 0)
+        if (sDeckFingers[i].down)
+        {
+            if (sDeckFingers[i].role == DECK_FLIPPER_LEFT)
+                leftWasHeld = true;
+            else if (sDeckFingers[i].role == DECK_FLIPPER_RIGHT)
+                rightWasHeld = true;
+            if (sDeckFingers[i].id == id)
+                at = i;
+        }
+        else if (free_ < 0)
             free_ = i;
     if (phase == NX_TOUCH_DOWN)
     {
@@ -1026,6 +1041,14 @@ bool NxTouch_DeckFinger(int64_t id, int phase, float x, float y, int width, int 
         sDeckFingers[at].role = DeckBoardRole(&d, x, y);
         switch (sDeckFingers[at].role)
         {
+        case DECK_FLIPPER_LEFT:
+            if (!leftWasHeld)
+                NxRumble_FlipperClick(0);
+            break;
+        case DECK_FLIPPER_RIGHT:
+            if (!rightWasHeld)
+                NxRumble_FlipperClick(1);
+            break;
         case DECK_NUDGE_LEFT:
             Pulse(NX_KEY_STICK_LEFT);
             break;

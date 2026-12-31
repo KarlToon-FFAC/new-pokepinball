@@ -56,5 +56,6 @@ void NxAndroid_RumbleDevice(char *name, size_t size);
 void NxAndroid_RumbleStart(int where, int ms, int strength, int level);
 void NxAndroid_RumbleEnd(void);
 void NxAndroid_RumbleStop(void);
+void NxAndroid_FlipperHaptic(int side);
 
 #endif

@@ -48,11 +48,25 @@ final class Rumble {
         {0, 45}, {0, 45}, {0, 45, 5, 45}, {0, 15, 5, 15, 5, 15, 5, 15, 5, 15}
     };
 
+    private static final VibrationAttributes TOUCH_ATTRS = Build.VERSION.SDK_INT >= 33
+            ? VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH)
+            : null;
+    private static final AudioAttributes TOUCH_AUDIO_ATTRS = Build.VERSION.SDK_INT < 33
+            ? new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            : null;
+
     private final Vibrator vibrator;
+    private final Vibrator leftVibrator;
+    private final Vibrator rightVibrator;
+    private final VibrationEffect clickEffect;
     private final int kind;
     private int primitive;
     private long started;
     private int strengthPlayed;
+    private volatile long rumbleUntilElapsedMs;
     /** The connected controllers that have a vibrator, and what they are. A
      * list is never changed once here: the game's thread looks for them, and
      * the activity's stops them. */
@@ -61,15 +75,35 @@ final class Rumble {
 
     Rumble(Context context) {
         Vibrator found = null;
+        Vibrator foundLeft = null;
+        Vibrator foundRight = null;
         if (Build.VERSION.SDK_INT >= 31) {
             VibratorManager manager = (VibratorManager) context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
             if (manager != null) {
                 found = manager.getDefaultVibrator();
+                int[] ids = manager.getVibratorIds();
+                if (ids != null && ids.length >= 2) {
+                    Vibrator v0 = manager.getVibrator(ids[0]);
+                    Vibrator v1 = manager.getVibrator(ids[1]);
+                    if (v0 != null && v0.hasVibrator() && v1 != null && v1.hasVibrator()) {
+                        foundLeft = v0;
+                        foundRight = v1;
+                    }
+                }
             }
         } else {
             found = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
         }
         vibrator = found != null && found.hasVibrator() ? found : null;
+        leftVibrator = foundLeft != null ? foundLeft : vibrator;
+        rightVibrator = foundRight != null ? foundRight : vibrator;
+        if (vibrator != null) {
+            clickEffect = Build.VERSION.SDK_INT >= 29
+                    ? VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK)
+                    : VibrationEffect.createOneShot(12, 180);
+        } else {
+            clickEffect = null;
+        }
         if (vibrator == null) {
             kind = NONE;
         } else if (ownClicks()) {
@@ -184,6 +218,7 @@ final class Rumble {
         }
         started = SystemClock.uptimeMillis();
         strengthPlayed = strength;
+        rumbleUntilElapsedMs = SystemClock.elapsedRealtime() + Math.max(ms, LEAST_MS);
         if (kind == PRIMITIVE) {
             play(vibrator, VibrationEffect.startComposition().addPrimitive(primitive, strength / 255f).compose());
         } else if (kind == AMPLITUDE) {
@@ -221,20 +256,55 @@ final class Rumble {
         if (kind == AMPLITUDE) {
             long left = LEAST_MS - (SystemClock.uptimeMillis() - started);
             if (left > 0 && started != 0) {
+                rumbleUntilElapsedMs = SystemClock.elapsedRealtime() + left;
                 play(vibrator, VibrationEffect.createOneShot(left, strengthPlayed));
             } else {
+                rumbleUntilElapsedMs = 0;
                 cancel(vibrator);
             }
         }
         started = 0;
     }
 
+    /** Crisp key-click tactile pulse on virtual flipper press (side: 0 = left, 1 = right).
+     *  Dual-vibrator hardware routes left/right to ids[0]/ids[1]; single-vibrator
+     *  devices use the exact same crisp pulse for both sides. Never interrupts an
+     *  active strong ball-impact rumble. */
+    void flipperClick(int side) {
+        if (kind == NONE || clickEffect == null) {
+            return;
+        }
+        Vibrator target = (side == 0) ? leftVibrator : rightVibrator;
+        if (target == null) {
+            return;
+        }
+        if (SystemClock.elapsedRealtime() < rumbleUntilElapsedMs) {
+            return;
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                target.vibrate(clickEffect, TOUCH_ATTRS);
+            } else {
+                target.vibrate(clickEffect, TOUCH_AUDIO_ATTRS);
+            }
+        } catch (RuntimeException e) {
+            /* (A vibrator gone or refused: no haptic, the game goes on.) */
+        }
+    }
+
     /** At once: the game paused, gone or the setting turned off. */
     void stop() {
         started = 0;
+        rumbleUntilElapsedMs = 0;
         stopPads();
         if (vibrator != null) {
             cancel(vibrator);
+        }
+        if (leftVibrator != null && leftVibrator != vibrator) {
+            cancel(leftVibrator);
+        }
+        if (rightVibrator != null && rightVibrator != vibrator && rightVibrator != leftVibrator) {
+            cancel(rightVibrator);
         }
     }
 

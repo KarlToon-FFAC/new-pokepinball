@@ -223,6 +223,10 @@ public class PinballActivity extends SDLActivity {
         rumble().stop();
     }
 
+    public void rumbleFlipperClick(int side) {
+        rumble().flipperClick(side);
+    }
+
     /** Away from the game, the vibrator stops at once. */
     @Override
     protected void onPause() {

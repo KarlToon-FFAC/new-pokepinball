@@ -24,5 +24,7 @@ void NxRumble_ControllersChanged(void);
  * goes on as the game says. */
 void NxRumble_Stop(SDL_GameController *const *pads, int count);
 void NxRumble_Shutdown(SDL_GameController *const *pads, int count);
+/* Tactile click for a virtual touch flipper button (side: 0 = left, 1 = right). */
+void NxRumble_FlipperClick(int side);
 
 #endif

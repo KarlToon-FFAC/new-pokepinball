@@ -339,3 +339,25 @@ void NxAndroid_RumbleStop(void)
 {
     Ask("rumbleStop", "()V", NULL, 0);
 }
+
+void NxAndroid_FlipperHaptic(int side)
+{
+    static jmethodID sFlipperClickId = NULL;
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
+    jobject activity;
+
+    if (env == NULL || (*env)->PushLocalFrame(env, 4) != 0)
+        return;
+    activity = (jobject)SDL_AndroidGetActivity();
+    if (activity != NULL)
+    {
+        if (sFlipperClickId == NULL)
+            sFlipperClickId = (*env)->GetMethodID(env, (*env)->GetObjectClass(env, activity),
+                                                  "rumbleFlipperClick", "(I)V");
+        if (sFlipperClickId != NULL)
+            (*env)->CallVoidMethod(env, activity, sFlipperClickId, (jint)side);
+    }
+    if ((*env)->ExceptionCheck(env))
+        (*env)->ExceptionClear(env);
+    (*env)->PopLocalFrame(env, NULL);
+}
